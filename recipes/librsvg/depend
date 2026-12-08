@@ -1,0 +1,19 @@
+P SSTlsolc  POSIX compatibility library
+P SSTglib   GLib core utility library
+P SSTliconv libiconv (transitive via SSTglib's DT_NEEDED libiconv.so)
+P SSTgtxt   gettext (transitive via SSTglib's DT_NEEDED libintl.so)
+P SSTlibfi libffi (transitive via SSTglib's DT_NEEDED libffi.so via libgobject)
+P SSTcairo  cairo 2D graphics
+P SSTpango  pango text rendering
+P SSTgdkpb  gdk-pixbuf image loading
+P SSTxml2   libxml2 XML parser
+P SSTcroco  libcroco CSS parsing
+P SSTft2    freetype2 (required by pangoft2.pc, configure-time)
+P SSTfcfg   fontconfig (required by pangoft2.pc, configure-time)
+P SSTlpng   libpng (required by cairo-png.pc, configure-time)
+P SSTzlib   zlib (transitive via SSTxml2's DT_NEEDED libz.so)
+P SSTjpeg   libjpeg (required by gdk-pixbuf-2.0.pc, configure-time)
+P SSTfbd    fribidi (required by pango.pc, configure-time)
+P SSTexpat  expat (required by fontconfig.pc, configure-time)
+P SSTpixm   pixman (required by cairo.pc, configure-time)
+P SSThbz    harfbuzz (required by pangoft2.pc, configure-time)
