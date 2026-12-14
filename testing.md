@@ -8,6 +8,10 @@ The recipe verifies GNOME's 2.63.4 release archive and fetches Cargo inputs with
 
 Build the upstream librsvg-c crate with the C API and Pixbuf features as a static archive. The recipe links that archive into librsvg-2.so.2 with GCC, retaining the previous version globals. This replaces the cargo-cbuild and Meson packaging steps. The installed rsvg-convert is the upstream Rust executable. It contains the Rust renderer directly. The package includes the upstream LGPL text, Rust standard library notices and the Cargo dependency licenses in share/doc/librsvg. The separate GDK Pixbuf loader and introspection data remain disabled.
 
+## CPU scope
+
+The package targets the pipeline's default micro2 flavor, SPARC V8 without FSMULD. LLVM 21 emits STBAR for the Rust target even with cpu=v7. The assembler accepts STBAR for V8 and rejects it for V7. The [V8 manual, B.30](https://download.gaisler.com/technical_notes/external/sparc_manuals/sparcv8.pdf#page=134) assigns the store barrier encoding op3=101000, rs1=15, rd=0. In the [V7 manual, B.26](https://bitsavers.org/pdf/solbourne/101482-00_SPARC_Architecture_Manual_Version_7_Sep88.pdf#page=95) the lower fields are ignored and this encodes a read of Y with the result [discarded, C.10.21](https://bitsavers.org/pdf/solbourne/101482-00_SPARC_Architecture_Manual_Version_7_Sep88.pdf#page=143). That decoding alone does not verify the runtime's memory ordering on V7. The recipe rejects the generic flavor pending separate qualification.
+
 ## Upgrade and runtime checks
 
 1. Keep the 2.40.21 package for rollback. Build legacy.c against its headers and library before upgrading. Use the C flags and libraries reported by pkg-config for librsvg-2.0.

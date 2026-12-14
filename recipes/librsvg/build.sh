@@ -5,6 +5,12 @@ SHA256="31f07d9350dad3f8964fd613c31309ac160fdef13dfac59df6fd082de78d6e8f"
 
 build_librsvg() (
     set -eo pipefail
+    # LLVM 21 emits STBAR fences even for the Rust v7 target. The V7
+    # decoding discards a Y-register read. Keep the tested V8 baseline.
+    if [[ ${FLAVOR_NAME:-} != micro2 || " ${FLAVOR_MCPU:-} " != *" -mcpu=v8 "* ]]; then
+        echo "librsvg requires the qualified micro2 (SPARC V8) flavor" >&2
+        return 1
+    fi
     banner "Building: librsvg ${VERSION}"
     local recipe="$PACKAGES_DIR/librsvg" stage="$STAGING/librsvg"
     local src="$WORK/librsvg-${VERSION}" archive="$SOURCES/librsvg-${VERSION}.tar.xz"
