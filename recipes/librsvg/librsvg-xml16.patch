@@ -1,9 +1,9 @@
 --- a/rsvg-private.h
 +++ b/rsvg-private.h
 @@ -31,6 +31,7 @@
- 
+
  #include "rsvg.h"
- 
+
 +#include <libxml/parser.h>
  #include <libxml/SAX.h>
  #include <libxml/xmlmemory.h>
@@ -16,6 +16,6 @@
  {
 -    xmlErrorPtr xerr;
 +    const xmlError *xerr;
- 
+
      xerr = xmlCtxtGetLastError (ctxt);
      if (xerr) {
