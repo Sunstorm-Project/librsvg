@@ -1,15 +1,6 @@
 PKG_CODE="SSTrsvg"
-# librsvg is pinned at 2.40.21 — the last pure-C release before the
-# project migrated to a Rust-based build system in 2.41. On SPARC
-# Solaris 7 this is "latest stable": rustc has no sparc-sun-solaris2.7
-# target, and even rustc's tier-3 sparc-unknown-linux-gnu target
-# doesn't carry Solaris syscall compatibility in std. librsvg
-# 2.41+ cannot be cross-compiled to this platform until Rust gains
-# a SPARC Solaris target, which is not on any roadmap.
-#
-# This is a hard platform constraint, not a choice to defer an
-# upgrade. When evaluating "latest stable" per-package, read it as
-# "latest stable that can actually target SPARC Solaris 7".
+# Keep the C implementation until the Rust runtime and graphics
+# dependencies have passed the Solaris 7 SPARC release tests.
 VERSION="2.40.21"
 URL="https://download.gnome.org/sources/librsvg/2.40/librsvg-${VERSION}.tar.xz"
 SHA256="f7628905f1cada84e87e2b14883ed57d8094dca3281d5bcb24ece4279e9a92ba"
@@ -25,6 +16,9 @@ build_librsvg() {
     download "${URL}" "${SOURCES}/librsvg-${VERSION}.tar.xz"
     verify_sha256 "${SOURCES}/librsvg-${VERSION}.tar.xz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/librsvg-${VERSION}.tar.xz"
+
+    # Modern libxml2 no longer exposes xmlParserCtxtPtr via SAX.h.
+    patch -d "$source_directory" -p1 < "$PACKAGES_DIR/librsvg/librsvg-xml16.patch" || return 1
 
     # librsvg's Makefile.am shells out to glib-mkenums (Python script
     # installed by SSTglib under ${SYSROOT}${PREFIX}/bin). Autotools
