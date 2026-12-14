@@ -7,7 +7,7 @@ P SSTcairo  cairo 2D graphics
 P SSTpango  pango text rendering
 P SSTgdkpb  gdk-pixbuf image loading
 P SSTxml2   libxml2 XML parser
-P SSTcroco  libcroco CSS parsing
+P SSTlgcc   GCC shared runtime library
 P SSTft2    freetype2 (required by pangoft2.pc, configure-time)
 P SSTfcfg   fontconfig (required by pangoft2.pc, configure-time)
 P SSTlpng   libpng (required by cairo-png.pc, configure-time)

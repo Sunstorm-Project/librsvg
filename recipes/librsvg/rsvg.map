@@ -1,0 +1,10 @@
+{
+  global:
+    rsvg_*;
+    librsvg_major_version;
+    librsvg_minor_version;
+    librsvg_micro_version;
+    librsvg_version;
+  local:
+    *;
+};

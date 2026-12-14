@@ -9,4 +9,4 @@ strict_fp=no
 mp_candidate=no
 large_locality_sensitive=no
 vis_beneficial=no
-expected_outputs=headers,library
+expected_outputs=binary,headers,library,data
